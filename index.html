@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tuyển dụng Editor YouTube — Trading/Forex</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0D0D0D;
+  --white: #F5F2EC;
+  --accent: #C8F135;
+  --accent2: #3DEC9E;
+  --gray: #8A8880;
+  --border: rgba(245,242,236,0.12);
+  --card-bg: #161614;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+.page {max-width: 720px; margin: 0 auto; padding: 3rem 2rem 5rem;}
+
+/* Header */
+.header-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: var(--black);
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; font-weight: 700; letter-spacing: .08em;
+  padding: 5px 12px; border-radius: 2px;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+.dot { width: 7px; height: 7px; background: var(--black); border-radius: 50%; animation: blink 1.2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  margin-bottom: .75rem;
+  color: var(--white);
+}
+h1 span { color: var(--accent); }
+
+.subtitle {
+  font-size: 15px; color: var(--gray); margin-bottom: 2.5rem;
+  padding-bottom: 2.5rem; border-bottom: 1px solid var(--border);
+}
+
+/* Pills */
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.5rem; }
+.pill {
+  font-size: 12px; font-weight: 500;
+  padding: 5px 14px; border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--white);
+}
+.pill.green { border-color: var(--accent2); color: var(--accent2); }
+.pill.yellow { border-color: var(--accent); color: var(--accent); }
+
+/* Section */
+.section { margin-bottom: 2.5rem; }
+.section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gray); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: .75rem;
+}
+.card-title {
+  font-size: 13px; font-weight: 600; color: var(--white);
+  margin-bottom: .4rem; display: flex; align-items: center; gap: 8px;
+}
+.card-title .num {
+  width: 22px; height: 22px; background: var(--accent); color: var(--black);
+  border-radius: 50%; font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace; flex-shrink: 0;
+}
+.card p { font-size: 13px; color: var(--gray); line-height: 1.65; }
+
+/* Two column */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+@media(max-width:500px){.two-col{grid-template-columns:1fr}}
+
+/* Highlight box */
+.highlight {
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: .75rem;
+  position: relative; overflow: hidden;
+}
+.highlight::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--accent);
+}
+.highlight .hl-label {
+  font-size: 11px; color: var(--accent); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .08em; margin-bottom: .4rem;
+  font-family: 'Space Mono', monospace;
+}
+.highlight p { font-size: 13px; color: var(--gray); }
+.highlight strong { color: var(--white); }
+
+/* Salary big */
+.salary-block {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: .75rem;
+}
+.sal-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.25rem 1.5rem;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.sal-label { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: .08em; font-family:'Space Mono',monospace; }
+.sal-val { font-size: 22px; font-weight: 700; color: var(--accent); letter-spacing: -.02em; }
+.sal-sub { font-size: 12px; color: var(--gray); }
+
+/* Apply box */
+.apply-box {
+  background: var(--accent);
+  border-radius: 10px;
+  padding: 1.5rem 1.75rem;
+  margin-top: 2.5rem;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.apply-box h3 { font-size: 18px; font-weight: 800; color: var(--black); letter-spacing: -.02em; }
+.apply-box p { font-size: 13px; color: rgba(0,0,0,0.65); }
+.apply-steps { display: flex; flex-direction: column; gap: 8px; }
+.apply-step {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: rgba(0,0,0,0.1); border-radius: 6px; padding: 8px 12px;
+}
+.apply-step .as-num {
+  font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700;
+  color: var(--black); min-width: 18px;
+}
+.apply-step p { font-size: 13px; color: var(--black); margin: 0; line-height: 1.5; }
+
+/* Tag list */
+.tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .75rem; }
+.tg {
+  font-size: 12px; background: rgba(245,242,236,0.06);
+  border: 1px solid var(--border);
+  padding: 4px 12px; border-radius: 4px; color: var(--white);
+}
+.tg.must { background: rgba(200,241,53,0.1); border-color: rgba(200,241,53,0.3); color: var(--accent); }
+
+.divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header-tag"><div class="dot"></div>Đang tuyển dụng — 3 vị trí</div>
+
+  <h1>Editor Video<br><span>YouTube</span> Trading</h1>
+  <p class="subtitle">Làm việc tại văn phòng · Thứ 2 – Thứ 6 · Lĩnh vực Forex / Giao dịch tài chính</p>
+
+  <div class="pills">
+    <span class="pill yellow">3 vị trí cần tuyển</span>
+    <span class="pill green">CapCut là đủ</span>
+    <span class="pill">Video 4–10 phút</span>
+    <span class="pill">Không cần kinh nghiệm Forex</span>
+    <span class="pill">T2–T6 · 9h–20h</span>
+  </div>
+
+  <!-- Mô tả công việc -->
+  <div class="section">
+    <div class="section-label">Công việc cụ thể</div>
+
+    <div class="card">
+      <div class="card-title"><div class="num">1</div>Edit video YouTube dạng dài</div>
+      <p>Dựng video 4–10 phút từ kịch bản và footage có sẵn. Cắt ghép, chèn text, hiệu ứng chuyển cảnh, căn nhạc nền — sử dụng CapCut (PC hoặc web).</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="num">2</div>Làm thumbnail cho mỗi video</div>
+      <p>Thiết kế thumbnail bắt mắt, CTR cao. Có thể dùng Canva, CapCut hoặc bất kỳ tool nào bạn quen tay.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="num">3</div>Upload & lên lịch đăng</div>
+      <p>Upload video lên YouTube Studio, điền tiêu đề, mô tả, tag theo hướng dẫn của Channel Manager. Lên lịch đăng đúng giờ.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="num">4</div>Cắt Shorts từ video dài</div>
+      <p>Chọn đoạn highlight 30–60 giây từ video dài, reformat dạng dọc để đăng lên YouTube Shorts.</p>
+    </div>
+  </div>
+
+  <!-- Yêu cầu -->
+  <div class="section">
+    <div class="section-label">Yêu cầu</div>
+
+    <div class="highlight">
+      <div class="hl-label">Bắt buộc có</div>
+      <div class="tag-list">
+        <span class="tg must">Biết dùng CapCut (PC/web)</span>
+        <span class="tg must">Làm việc được T2–T6</span>
+        <span class="tg must">Có tư duy hình ảnh cơ bản</span>
+        <span class="tg must">Chịu được deadline đều đặn</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:.75rem">
+      <div class="card-title">Là điểm cộng (không bắt buộc)</div>
+      <div class="tag-list">
+        <span class="tg">Đã từng edit kênh YouTube</span>
+        <span class="tg">Biết Premiere / DaVinci</span>
+        <span class="tg">Hiểu biết về trading/forex</span>
+        <span class="tg">Biết làm motion text</span>
+        <span class="tg">Có portfolio video</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lương thưởng -->
+  <div class="section">
+    <div class="section-label">Lương & đãi ngộ</div>
+
+    <div class="salary-block">
+      <div class="sal-card">
+        <div class="sal-label">Lương cứng</div>
+        <div class="sal-val">7.000.000đ</div>
+        <div class="sal-sub">Cố định hàng tháng</div>
+      </div>
+      <div class="sal-card">
+        <div class="sal-label">Thưởng KPI</div>
+        <div class="sal-val">+ 1.500.000đ</div>
+        <div class="sal-sub">Khi đạt 90%+ KPI tháng</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Thưởng milestone</div>
+        <p>Video 10k view → +500k. Kênh đạt 1000 sub → +1tr. Kênh monetize → +2tr.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Môi trường làm việc</div>
+        <p>Team trẻ, quy trình rõ ràng. Kịch bản có sẵn, không cần tự nghĩ nội dung.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI rõ ràng -->
+  <div class="section">
+    <div class="section-label">KPI đánh giá (minh bạch)</div>
+    <div class="card">
+      <p style="margin-bottom:.75rem">Bạn được đánh giá dựa trên <strong style="color:var(--white)">3 chỉ số</strong>, không phải cảm tính:</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:13px;color:var(--white)">Video nộp đúng deadline thứ 6</span>
+          <span style="font-size:12px;color:var(--accent);font-family:'Space Mono',monospace">50%</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:13px;color:var(--white)">CTR thumbnail ≥ 4%</span>
+          <span style="font-size:12px;color:var(--accent);font-family:'Space Mono',monospace">30%</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0">
+          <span style="font-size:13px;color:var(--white)">Avg view duration ≥ 40%</span>
+          <span style="font-size:12px;color:var(--accent);font-family:'Space Mono',monospace">20%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Ứng tuyển -->
+  <div class="apply-box">
+    <h3>Cách ứng tuyển</h3>
+    <div class="apply-steps">
+      <div class="apply-step">
+        <span class="as-num">01</span>
+        <p>Nhắn tin qua <strong>Facebook / Zalo</strong> với tiêu đề: <strong>"Ứng tuyển Editor YouTube"</strong></p>
+      </div>
+      <div class="apply-step">
+        <span class="as-num">02</span>
+        <p>Gửi kèm <strong>1 video bạn đã edit</strong> (bất kỳ chủ đề nào) — không cần liên quan trading</p>
+      </div>
+      <div class="apply-step">
+        <span class="as-num">03</span>
+        <p>Nếu phù hợp, sẽ có <strong>bài test thực tế</strong> edit 1 đoạn video ngắn ~5 phút</p>
+      </div>
+    </div>
+    <p style="font-size:12px;color:rgba(0,0,0,0.5);margin-top:4px">Tuyển dụng liên tục cho đến khi đủ 3 người. Phản hồi trong 24h.</p>
+  </div>
+
+</div>
+</body>
+</html>
